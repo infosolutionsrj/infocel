@@ -1,0 +1,464 @@
+/* src/views/ClientListView.module.css */
+.container { width: 100%; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.title { font-size: 2.25rem; font-weight: 700; color: #1f2937; }
+.addButton { padding: 0.75rem 1.5rem; font-weight: 600; border-radius: 0.5rem; border: none; cursor: pointer; background-color: #3b82f6; color: white; font-size: 1rem; }
+.content { background-color: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table th, .table td { padding: 1rem 1.5rem; border-bottom: 1px solid #e5e7eb; }
+.table th { text-transform: uppercase; font-size: 0.75rem; color: #4b5563; background-color: #f9fafb; }
+.table tr:last-child td { border-bottom: none; }
+.table td { color: #374151; font-size: 0.9rem; vertical-align: middle; }
+.actionsCell { display: flex; gap: 0.75rem; }
+.iconButton { padding: 0.5rem; border-radius: 0.375rem; border: none; background-color: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #6b7280; }
+.iconButton:hover { background-color: #f3f4f6; color: #1f2937; }
+.container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.header h1 {
+    font-size: 2rem;
+    color: #333;
+}
+
+.addButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.addButton:hover {
+    background-color: #0056b3;
+}
+
+.tableContainer {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow-x: auto; /* <--- GARANTE A ROLAGEM HORIZONTAL */
+margin: 0 auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Força a tabela a ser larga */
+}
+
+.table th, .table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap; /* Impede que o texto quebre a linha */
+}
+
+.table th {
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #555;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table tr:hover {
+    background-color: #f5f5f5;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.editButton {
+    background-color: #c7d2fe;
+    color: #c7d2fe;
+}
+
+.editButton:hover {
+    background-color: #c7d2fe;
+}
+
+.deleteButton {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.deleteButton:hover {
+    background-color: #fecaca;
+}
+
+.noClients {
+    text-align: center;
+    padding: 2rem;
+    color: #777;
+}
+/* ... estilos existentes ... */
+
+.clickableRow {
+    cursor: pointer;
+}
+
+.clickableRow:hover {
+    background-color: #f5f5f5;
+}
+/* ... estilos existentes ... */
+
+/* Estilo para botões de ação com ícone */
+.iconButton {
+    background-color: #3b82f6; /* Azul */
+    color: white;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.iconButton:hover {
+    background-color: #2563eb; /* Azul mais escuro */
+}
+/* Adicionar ao final de src/views/ClientListView.module.css */
+
+.storeLogo {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.clickableName {
+    cursor: pointer;
+    font-weight: 500;
+    color: #3b82f6;
+}
+
+.clickableName:hover {
+    text-decoration: underline;
+}
+
+.statusOnTime {
+    background-color: #d4edda; /* Verde suave */
+    color: #155724;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.statusOverdue {
+    background-color: #f8d7da; /* Vermelho suave */
+    color: #721c24;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    /* Adicionar em src/views/ClientListView.module.css */
+
+.wppCell {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.wppStatus {
+    font-weight: bold;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+}
+
+.wppStatusCONNECTED {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.wppStatusDISCONNECTED, .wppStatusUNKNOWN {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.wppActions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.wppActions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.wppActions button:hover {
+    background-color: #f0f0f0;
+}
+
+.wppActions svg {
+    width: 16px;
+    height: 16px;
+    color: #555;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.wppSpinner {
+    animation: spin 1s linear infinite;
+}
+}
+/* Adicionar em src/views/ClientListView.module.css */
+.wppIconContainer {
+    display: inline-flex;
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.wppIconContainer:hover {
+    transform: scale(1.1);
+}
+.wppIconContainer svg {
+    color: rgb(23, 23, 23);
+}
+/* Cores do ícone baseadas no status */
+.wppStatusCONNECTED {
+    background-color: #28a745; /* Verde */
+}
+.wppStatusDISCONNECTED, .wppStatusUNKNOWN {
+    background-color: #dc3545; /* Vermelho */
+}
+/* Status intermediários como QR Code, Conectando... */
+.wppStatusQR, .wppStatusCONNECTING {
+    background-color: #ffc107; /* Amarelo */
+}
+/* Adicionar em src/views/ClientListView.module.css */
+
+.wppIconContainer {
+    background-color: #00b506; /* Cinza neutro */
+}
+/* Em src/views/ClientListView.module.css */
+
+.actionsContainer {
+    display: flex;
+    flex-direction: row; /* Garante o alinhamento horizontal */
+    align-items: center; /* Alinha os ícones verticalmente no centro */
+    gap: 0.5rem;
+}
+/* Adicionar em src/views/ClientListView.module.css */
+.impersonateButton {
+    background-color: #6f42c1; /* Roxo */
+}
+.impersonateButton:hover {
+    background-color: #5a32a3;
+}
+/* ================================== */
+/* === ESTILOS PARA STATUS WHATSAPP === */
+/* ================================== */
+
+/* ESTILO PADRÃO (CINZA) - QUANDO O STATUS É DESCONHECIDO */
+.wppStatusUNKNOWN {
+  color: #718096; /* Cinza */
+  background-color: rgba(113, 128, 150, 0.1);
+  border: 1px solid #a0aec0;
+}
+
+/* ESTILO CONECTADO (VERDE) */
+.wppStatusCONECTADO {
+  color: #25D366; /* Verde WhatsApp */
+  background-color: rgba(37, 211, 102, 0.1);
+  border: 1px solid #25D366;
+}
+
+/* ESTILO DESCONECTADO (VERMELHO) */
+.wppStatusDESCONECTADO {
+  color: #e53e3e; /* Vermelho */
+  background-color: rgba(229, 62, 62, 0.1);
+  border: 1px solid #e53e3e;
+}
+
+/* ESTILO PARA ESTADOS INTERMEDIÁRIOS (LARANJA) */
+.wppStatusCONECTANDO,
+.wppStatusAGUARDANDO_QR_CODE,
+.wppStatusVERIFICANDO {
+  color: #dd6b20; /* Laranja */
+  background-color: rgba(221, 107, 32, 0.1);
+  border: 1px solid #dd6b20;
+}
+/* Estilos para a área de filtros */
+.filtersContainer {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.searchInput,
+.filterSelect {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background-color: #fff;
+}
+
+.searchInput {
+  flex-grow: 2;
+  max-width: 350px; /* Faz o campo de pesquisa ocupar mais espaço */
+}
+
+.filterSelect {
+  max-width: 250px;
+}
+/* Em src/views/ClientListView.module.css - ADICIONE ESTAS CLASSES NO FINAL */
+
+.filterContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.searchInput {
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  width: 40%;
+  font-size: 0.9rem;
+}
+
+.filterButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filterButtons button {
+  padding: 0.6rem 1rem;
+  border: 1px solid #d1d5db;
+  background-color: #fff;
+  color: #374151;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.filterButtons button:hover {
+  background-color: #f9fafb;
+}
+
+.filterButtons .activeFilter {
+  background-color: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+/* ====================================================== */
+/* ✅ CÓDIGO DE RESPONSIVIDADE (ADICIONAR NO FINAL DO ARQUIVO) */
+/* ====================================================== */
+
+@media (max-width: 768px) {
+    /* --- CABEÇALHO --- */
+    .header {
+        flex-direction: column;
+        align-items: stretch; /* Faz o botão e título ocuparem a largura */
+        gap: 1.5rem;
+    }
+
+    .title, .header h1 {
+        text-align: center;
+        font-size: 1.75rem;
+    }
+
+    .addButton {
+        justify-content: center;
+    }
+    
+    /* Ajusta os novos filtros para o modo mobile */
+    .filterContainer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .searchInput {
+        width: 100%;
+    }
+    .filterButtons {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr; /* Adapte se tiver mais botões */
+    }
+
+    /* Reduz o padding da tabela para ganhar espaço */
+    .table th, .table td {
+        padding: 1rem;
+    }
+}
+/* ====================================================== */
+/* CÓDIGO DE RESPONSIVIDADE (ADICIONAR NO FINAL DO ARQUIVO) */
+/* ====================================================== */
+
+@media (max-width: 768px) {
+    .header, .header h1 {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .title, .header h1 {
+        text-align: center;
+        font-size: 1.75rem;
+    }
+
+    .addButton {
+        justify-content: center;
+    }
+}
+/* Adicione ao seu ClientListView.module.css */
+.statusDemo {
+  background-color: #eab308; /* Amarelo */
+  color: white;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}

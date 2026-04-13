@@ -1,0 +1,144 @@
+/* src/views/InventoryReportView.module.css - VERSÃO COM TOTAIS SEPARADOS */
+
+.container {}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.printButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.9rem;
+}
+
+.printButton:hover { background-color: #2563eb; }
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.legendItem { display: flex; align-items: center; gap: 0.5rem; }
+.statusIndicator { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.ok { background-color: #22c55e; }
+.low { background-color: #ef4444; }
+
+.tableContainer {
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px; 
+}
+
+.table th, .table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.table thead th {
+    background-color: #f9fafb;
+    color: #6b7080;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* REMOVIDO: Estilos para o tfoot não são mais necessários */
+/* .table tfoot td, .totalLabel, .totalValue { ... } */
+
+
+/* ADICIONADO: Novos estilos para o container de resumo e seus itens */
+.summaryContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.summaryItem {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.summaryLabel {
+    font-size: 0.9rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.summaryValue {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+
+/* Media queries para responsividade */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .header h1 {
+        text-align: center;
+        font-size: 1.75rem;
+    }
+    .printButton {
+        justify-content: center;
+    }
+    .table th, .table td {
+        padding: 0.75rem;
+    }
+    .legend {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .summaryContainer {
+        gap: 1rem; /* Menos espaçamento no celular */
+    }
+    .summaryItem {
+        padding: 1rem;
+    }
+    .summaryValue {
+        font-size: 1.5rem;
+    }
+}

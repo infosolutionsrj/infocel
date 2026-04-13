@@ -1,0 +1,94 @@
+/* src/views/ClientFormView.module.css - VERSÃO RESPONSIVA */
+
+.formContainer { 
+    background-color: white; 
+    padding: 2.5rem; 
+    border-radius: 1rem; 
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); 
+    max-width: 900px; 
+    margin: 0 auto; 
+}
+
+.header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 1rem; 
+    padding-bottom: 1rem; 
+    border-bottom: 1px solid #e5e7eb; 
+    flex-wrap: wrap; /* Adicionado para segurança */
+    gap: 1rem;
+}
+
+.title { font-size: 1.75rem; font-weight: 700; }
+
+.backButton { 
+    padding: 0.5rem 1rem; font-weight: 600; border-radius: 0.5rem; border: none; 
+    cursor: pointer; background-color: transparent; color: #3b82f6; font-size: 1rem; 
+}
+
+.sectionTitle { 
+    font-size: 1.125rem; font-weight: 600; color: #374151; 
+    margin-top: 2rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; 
+    border-bottom: 1px solid #e5e7eb; 
+}
+
+.grid { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas por padrão (desktop) */
+    gap: 1.5rem; 
+    align-items: start; 
+}
+
+.fullWidth { grid-column: 1 / -1; }
+.inputGroup { display: flex; flex-direction: column; width: 100%; }
+.label { margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 500; color: #374151; }
+.input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d1d5db; border-radius: 0.5rem; font-size: 1rem; box-sizing: border-box; }
+
+.footer { 
+    margin-top: 2.5rem; display: flex; justify-content: flex-end; gap: 1rem; 
+    border-top: 1px solid #e5e7eb; padding-top: 1.5rem; 
+}
+
+.cancelButton, .saveButton { 
+    padding: 0.75rem 1.5rem; font-weight: 600; border-radius: 0.5rem; 
+    border: none; cursor: pointer; font-size: 1rem; 
+}
+.cancelButton { background-color: #e5e7eb; color: #374151; }
+.saveButton { background-color: #3b82f6; color: white; }
+
+
+/* ====================================================== */
+/* ✅ MEDIA QUERIES PARA RESPONSIVIDADE                  */
+/* ====================================================== */
+@media (max-width: 768px) {
+    .formContainer {
+        padding: 1.5rem; /* Menos padding no celular */
+    }
+
+    .header {
+        flex-direction: column-reverse; /* Botão de voltar aparece primeiro */
+        align-items: stretch;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 1.5rem;
+    }
+    .backButton {
+        text-align: center;
+        background-color: #f3f4f6;
+    }
+    
+    .grid {
+        grid-template-columns: 1fr; /* Coluna única no celular */
+    }
+
+    .footer {
+        flex-direction: column-reverse; /* Empilha botões com o principal (Salvar) no topo */
+    }
+
+    .cancelButton, .saveButton {
+        width: 100%;
+    }
+}

@@ -1,0 +1,75 @@
+/* src/components/PDVMenuModal.module.css - Versão Responsiva */
+.overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+  padding: 1rem; /* Adicionado para evitar que o modal cole nas bordas */
+}
+.modal {
+  background-color: white; padding: 2rem; border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1);
+  width: 100%; max-width: 400px;
+  animation: scale-in 0.2s ease-out forwards;
+}
+@keyframes scale-in { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.header h2 { margin: 0; font-size: 1.5rem; }
+.closeButton { background: none; border: none; cursor: pointer; }
+.sellerBox {
+    background-color: #f9fafb;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.discountToggle {
+    display: flex;
+    margin-bottom: 0.5rem;
+}
+.discountToggle button {
+    flex-grow: 1;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    background-color: #f9fafb;
+    cursor: pointer;
+}
+.discountToggle button:first-child { border-radius: 0.5rem 0 0 0.5rem; }
+.discountToggle button:last-child { border-radius: 0 0.5rem 0.5rem 0; }
+.discountToggle .active {
+    background-color: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+.discountApply { display: flex; gap: 0.5rem; }
+.applyButton {
+    padding: 0 1.5rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.menuOption {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+.menuOption:hover { background-color: #f9fafb; }
+
+/* ▼▼▼ CÓDIGO DE RESPONSIVIDADE ADICIONADO ▼▼▼ */
+@media (max-width: 480px) {
+    .modal {
+        padding: 1.5rem; /* Menos padding em telas muito pequenas */
+    }
+    .header h2 {
+        font-size: 1.25rem; /* Título um pouco menor */
+    }
+}

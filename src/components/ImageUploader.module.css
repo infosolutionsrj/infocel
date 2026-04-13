@@ -1,0 +1,43 @@
+/* src/components/ImageUploader.module.css - VERSÃO CORRIGIDA */
+
+.uploaderContainer {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 2px dashed #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background-color: #f9fafb;
+    margin: 0 auto 2rem auto;
+    overflow: hidden;
+    transition: all 0.2s ease-in-out;
+}
+
+.uploaderContainer:hover {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+}
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #6b7280;
+}
+
+.placeholder span {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.imagePreview {
+    width: 100%;
+    height: 100%;
+    
+    /* ▼▼▼ ALTERAÇÃO APLICADA AQUI ▼▼▼ */
+    object-fit: contain; /* Trocado de 'cover' para 'contain' */
+}

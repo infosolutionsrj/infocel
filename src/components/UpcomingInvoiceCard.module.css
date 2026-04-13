@@ -1,0 +1,98 @@
+/* src/components/UpcomingInvoiceCard.module.css - (VERSÃO COM LAYOUT CORRIGIDO) */
+
+.card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.noInvoices {
+    text-align: center;
+    color: #6b7280;
+}
+
+.title {
+    margin: 0 0 1rem 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.75rem;
+}
+
+.invoiceList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ▼▼▼ ALTERAÇÕES PRINCIPAIS AQUI ▼▼▼ */
+.invoiceItem {
+    display: flex;
+    flex-direction: column; /* 1. Coloca os itens em coluna (texto em cima, botão em baixo) */
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    flex-grow: 1; /* Garante que o item ocupe o espaço vertical */
+}
+
+.invoiceItem.urgent {
+    border-left: 4px solid #f59e0b;
+    background-color: #fffbeb;
+}
+
+.invoiceItem.overdue {
+    border-left-color: #ef4444;
+    background-color: #fee2e2;
+}
+
+.invoiceInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex-grow: 1; /* 2. Faz a área de texto crescer, empurrando o botão para o fundo */
+}
+
+.invoiceDescription {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.dueDate {
+    font-size: 0.875rem;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dueDate strong {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.payButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center; /* Centraliza o conteúdo do botão */
+    gap: 0.5rem;
+    background-color: #16a34a;
+    color: white;
+    padding: 0.75rem 1rem; /* Aumenta um pouco o padding para um botão mais robusto */
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    border: none;
+    cursor: pointer;
+    margin-top: 1rem; /* 3. Adiciona um espaço entre o texto e o botão */
+}
+
+.payButton:hover {
+    background-color: #15803d;
+}

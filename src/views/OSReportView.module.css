@@ -1,0 +1,135 @@
+/* src/views/OSReportView.module.css - VERSÃO RESPONSIVA */
+
+.container {
+    /* O padding principal é herdado do layout, não precisa definir aqui */
+}
+
+.title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem; /* Aumentado para mais respiro */
+    align-items: flex-end;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.filterGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1; /* Permite que os grupos de filtro cresçam */
+    min-width: 180px; /* Largura mínima para cada grupo */
+}
+
+.filterGroup label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.filterGroup input,
+.filterGroup select,
+.datePickerInput {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.reportButton {
+    padding: 0.6rem 1.5rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    height: fit-content; /* Alinha com a base dos inputs */
+}
+
+.reportButton:hover {
+    background-color: #2563eb;
+}
+
+.reportButton:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.tableContainer {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    
+    /* ALTERAÇÃO PRINCIPAL: Permite a rolagem horizontal */
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px; /* Força a rolagem em telas menores */
+}
+
+.table th, .table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap; /* Impede a quebra de linha nas células */
+}
+
+.table thead th {
+    background-color: #f9fafb;
+    color: #6b7080;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.textRight {
+    text-align: right !important;
+}
+
+.noResults {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7080;
+}
+
+/* ====================================================== */
+/* ✅ MEDIA QUERIES PARA RESPONSIVIDADE                  */
+/* ====================================================== */
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.75rem;
+        text-align: center;
+    }
+
+    .filters {
+        flex-direction: column; /* Empilha os filtros verticalmente */
+        align-items: stretch; /* Faz com que todos ocupem a largura total */
+    }
+
+    .reportButton {
+        width: 100%; /* Botão ocupa a largura total no mobile */
+        padding: 0.75rem; /* Aumenta o padding para ser mais fácil de tocar */
+    }
+
+    .table th, .table td {
+        padding: 0.75rem; /* Menos padding nas células */
+    }
+}

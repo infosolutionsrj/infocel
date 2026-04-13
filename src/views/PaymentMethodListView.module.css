@@ -1,0 +1,123 @@
+/* src/views/PaymentMethodListView.module.css */
+
+.container {
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.addButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    background-color: #3b82f6;
+    color: white;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.addButton:hover {
+    background-color: #2563eb;
+}
+
+.tableContainer {
+    width: 100%;
+    max-width: 800px; /* Limita a largura da tabela, pois não tem muitos dados */
+    margin: 0 auto; /* Centraliza a tabela na página */
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    overflow: hidden; /* Garante que o conteúdo respeite as bordas arredondadas */
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th, .table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.table th {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: #4b5563;
+    background-color: #f9fafb;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table td {
+    color: #374151;
+    font-size: 1rem; /* Aumentado para melhor legibilidade */
+    vertical-align: middle;
+}
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end; /* Alinha os botões à direita da célula */
+}
+
+.actionButton {
+    width: 32px; height: 32px; border-radius: 50%; border: none;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.editButton {
+    background-color: #3b82f6;
+    color: white;
+}
+.editButton:hover { background-color: #2563eb; transform: scale(1.1); }
+
+.deleteButton {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+.deleteButton:hover { background-color: #fecaca; color: #dc2626; transform: scale(1.1); }
+
+
+/* ====================================================== */
+/* ✅ MEDIA QUERIES PARA RESPONSIVIDADE                  */
+/* ====================================================== */
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch; /* Estica os itens para ocuparem a largura total */
+    }
+
+    .header h1 {
+        text-align: center;
+        font-size: 1.75rem;
+    }
+
+    .addButton {
+        justify-content: center; /* Centraliza o texto e o ícone do botão */
+    }
+}

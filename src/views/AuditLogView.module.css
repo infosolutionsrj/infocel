@@ -1,0 +1,45 @@
+/* src/views/AuditLogView.module.css */
+
+.container {
+    padding: 1rem;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #1f2937;
+    margin-bottom: 2rem;
+}
+
+.logTable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.logTable th, 
+.logTable td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logTable th {
+    background-color: #f9fafb;
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.actionCell {
+    font-family: monospace;
+    background-color: #eef2ff;
+    color: #4338ca;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    display: inline-block;
+    white-space: nowrap;
+}

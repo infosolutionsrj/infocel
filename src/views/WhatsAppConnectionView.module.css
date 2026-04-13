@@ -1,0 +1,131 @@
+/* src/views/WhatsAppConnectionView.module.css (VERSÃO FINAL REFINADA) */
+.container {
+  padding: 2rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  padding: 2rem;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 1rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Cores do Status */
+.disconnected { background-color: #fee2e2; color: #b91c1c; }
+.disconnected .dot { background-color: #ef4444; }
+
+.connecting { background-color: #fef3c7; color: #a16207; }
+.connecting .dot { background-color: #f59e0b; }
+
+.connected { background-color: #dcfce7; color: #166534; }
+.connected .dot { background-color: #22c55e; }
+
+.neutral { background-color: #f3f4f6; color: #4b5563; }
+.neutral .dot { background-color: #9ca3af; }
+
+
+/* NOVO: Estilos para o painel de botões */
+.actionsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Estilos base para os botões */
+.verifyButton, .connectButton, .logoutButton {
+  width: 100%;
+  max-width: 300px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.verifyButton {
+  background-color: #e5e7eb;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  margin-top: 40px;
+}
+.verifyButton:hover {
+  background-color: #d1d5db;
+}
+
+.connectButton {
+  background-color: #166534;
+  color: white;
+}
+.connectButton:hover {
+  background-color: #15803d;
+}
+
+.logoutButton {
+  background-color: #b91c1c;
+  color: white;
+}
+.logoutButton:hover {
+  background-color: #dc2626;
+}
+
+
+/* Área de Feedback e QR Code */
+.feedbackArea {
+  text-align: center;
+}
+.feedbackMessage {
+  font-size: 1rem;
+  color: #4b5563;
+}
+.qrContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.qrCode {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}

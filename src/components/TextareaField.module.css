@@ -1,0 +1,30 @@
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem; /* Espaçamento entre os campos */
+  width: 100%;
+}
+
+.label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+.textarea {
+  padding: 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit; /* Usa a mesma fonte do resto do app */
+  background-color: #fff;
+  color: #2d3748;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical; /* Permite que o usuário redimensione verticalmente */
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.3);
+}

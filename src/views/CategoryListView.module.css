@@ -1,0 +1,139 @@
+/* src/views/CategoryListView.module.css - VERSÃO COM BOTÕES ATUALIZADOS */
+
+.container { 
+    padding: 1.5rem; 
+}
+.header { 
+    margin-bottom: 2rem; 
+}
+.header h1 { 
+    font-size: 1.8rem; 
+}
+
+.formCard {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+}
+
+.formCard h3 { 
+    margin-top: 0; 
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.inputGroup {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 1.5rem;
+}
+
+.inputGroup label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.inputGroup input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+.inputGroup input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb;
+}
+
+.formActions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+.saveButton, .cancelButton {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 150px;
+    text-align: center;
+}
+
+.saveButton { background-color: #2563eb; color: white; }
+.cancelButton { background-color: #e5e7eb; color: #374151; }
+
+.spinner { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.listContainer { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 0.5rem; 
+}
+.categoryItem {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.categoryImage {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.categoryName {
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+
+/* ▼▼▼ ESTILOS DOS BOTÕES ATUALIZADOS AQUI ▼▼▼ */
+.categoryActions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.actionButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.editButton {
+    background-color: #3b82f6; /* Azul */
+    color: white;
+}
+
+.deleteButton {
+    background-color: #fee2e2; /* Vermelho claro */
+    color: #ef4444; /* Ícone vermelho escuro */
+}
+/* ▲▲▲ FIM DA ATUALIZAÇÃO DOS BOTÕES ▲▲▲ */

@@ -1,0 +1,116 @@
+/* src/views/LoginView.module.css - Versão Responsiva (Mobile-First) */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Usamos min-height para garantir que ocupe a tela toda */
+    background-color: #f3f4f6;
+    padding: 1rem; /* Adiciona um respiro nas laterais em telas muito pequenas */
+    box-sizing: border-box; /* Garante que o padding não cause overflow */
+}
+
+.loginBox {
+    background: white;
+    padding: 2rem; /* Um pouco menos de padding para telas pequenas */
+    border-radius: 1rem;
+    width: 100%; /* Ocupa toda a largura disponível (respeitando o padding do container) */
+    max-width: 420px; /* Largura máxima para não ficar gigante em tablets */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    width: 100px; /* Um pouco menor para a visualização de celular */
+    height: 100px;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.loginBox h2 {
+    margin: 0 0 1.5rem 0;
+    color: #1f2937;
+    font-size: 1.5rem; /* Título um pouco menor para celular */
+    text-align: center;
+}
+
+/* NOVO: Adicionamos um estilo para o formulário para controlar o layout interno */
+.loginBox form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.loginBox input {
+    width: 100%; /* ALTERAÇÃO: Ocupa 100% da largura do formulário */
+    padding: 0.85rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0.6rem;
+    border: 1px solid #d1d5db;
+    font-size: 1rem; /* Tamanho padrão para melhor compatibilidade */
+    box-sizing: border-box; /* Importante para o padding não somar à largura */
+}
+
+.loginBox button {
+    width: 100%; /* ALTERAÇÃO: Ocupa 100% da largura do formulário */
+    padding: 0.9rem;
+    border: none;
+    background-color: #3b82f6;
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    margin-top: 1rem;
+    box-sizing: border-box;
+}
+
+.loginBox button:hover {
+    background-color: #2563eb;
+}
+
+.loginBox button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.error {
+    color: #ef4444;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+
+/* ================================================================ */
+/* ▼▼▼ AQUI COMEÇA A ADAPTAÇÃO PARA TELAS MAIORES (DESKTOP) ▼▼▼ */
+/* ================================================================ */
+@media (min-width: 768px) {
+
+    .loginBox {
+        padding: 3rem; /* Aumentamos o espaçamento interno no desktop */
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); /* Sombra só aparece no desktop */
+    }
+
+    .logo {
+        width: 120px; /* Logo volta a ser maior */
+        height: 120px;
+        margin-bottom: 2rem;
+    }
+
+    .loginBox h2 {
+        font-size: 1.8rem; /* Título volta a ser maior */
+    }
+
+    .loginBox input {
+        width: 80%; /* No desktop, os inputs podem ser um pouco mais estreitos */
+    }
+
+    .loginBox button {
+        width: 60%; /* E o botão também */
+    }
+}

@@ -1,0 +1,144 @@
+/* src/views/SuperAdminDashboard.module.css */
+
+.title {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+}
+
+.statGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+/* Em SuperAdminDashboard.module.css */
+
+.chartContainer {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.chartTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+/* Em SuperAdminDashboard.module.css */
+
+/* Adicione este novo grid para o layout principal */
+.mainContentGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* 2/3 para os gráficos, 1/3 para os alertas */
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+/* Modifique o .chartsGrid para não ter mais margin-top */
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1fr; /* Agora os gráficos ficam um em cima do outro */
+  gap: 1.5rem;
+  /* margin-top: 2.5rem; */ /* Remova ou comente esta linha */
+}
+
+/* Novos estilos para a seção de alertas */
+.alertsContainer {
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.alertList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 650px; /* Altura máxima para a lista */
+  overflow-y: auto; /* Adiciona scroll se a lista for muito grande */
+}
+
+.alertItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.alertItem:last-child {
+  border-bottom: none;
+}
+
+.alertIconOverdue {
+  color: #e53e3e; /* Vermelho */
+  font-size: 1.5rem;
+}
+
+.alertIconDue {
+  color: #dd6b20; /* Laranja */
+  font-size: 1.5rem;
+}
+
+.alertDetails {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.alertLink {
+  font-weight: 600;
+  color: #2d3748;
+  text-decoration: none;
+}
+.alertLink:hover {
+  text-decoration: underline;
+}
+
+.alertDetails span {
+  font-size: 0.8rem;
+  color: #718096;
+}
+
+.alertStatusOverdue {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #e53e3e;
+}
+
+.alertStatusDue {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #dd6b20;
+}
+
+.noAlerts {
+  text-align: center;
+  color: #718096;
+  padding: 2rem 0;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 1200px) {
+  .mainContentGrid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Adicione estes estilos ao final do seu src/views/SuperAdminDashboard.module.css */
+
+.demoStoresContainer {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  grid-column: 1 / -1; /* Ocupa a largura toda */
+  margin-top: 1.5rem;
+}

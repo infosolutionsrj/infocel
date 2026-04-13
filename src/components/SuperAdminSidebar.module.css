@@ -1,0 +1,15 @@
+/* Adicione esta classe ao seu ficheiro .css do SuperAdminSidebar */
+
+.logo {
+  /* Define a largura máxima. A imagem irá encolher se necessário, mas nunca passará deste tamanho. */
+  max-width: 120px; 
+  
+  /* Garante que a altura se ajuste automaticamente para manter a proporção. */
+  height: auto;
+  
+  /* Remove possíveis espaços extra que os browsers adicionam abaixo de imagens. */
+  display: block;
+  
+  /* Centraliza o logo e adiciona uma margem abaixo para o separar do texto. */
+  margin: 0 auto 1rem; 
+}

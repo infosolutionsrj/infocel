@@ -1,0 +1,133 @@
+/* src/views/OSListView.module.css - Versão Responsiva */
+
+.container {
+    /* O padding será controlado pelo .main-content do layout principal */
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap; /* Permite que os itens quebrem a linha se não couberem */
+    gap: 1.5rem; /* Espaçamento entre o título e o botão */
+}
+
+.header h1 {
+    font-size: 2rem;
+    color: #333;
+}
+
+.addButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #3b82f6; /* Cor atualizada */
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600; /* Fonte mais forte */
+    transition: background-color 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.addButton:hover {
+    background-color: #2563eb; /* Cor atualizada */
+}
+
+.tableContainer {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    
+    /* ALTERAÇÃO PRINCIPAL: permite que a tabela role horizontalmente */
+    overflow-x: auto; 
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    /* Define uma largura mínima para a tabela, forçando a rolagem em telas menores */
+    min-width: 800px; 
+}
+
+.table th, .table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb; /* Cor de borda atualizada */
+    vertical-align: middle;
+    white-space: nowrap; /* Impede que o texto quebre a linha dentro das células */
+}
+
+.table th {
+    background-color: #f9fafb;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #4b5563;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table tr:hover {
+    background-color: #f9fafb;
+}
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.actionButton:hover { transform: scale(1.1); }
+.editButton { background-color: #e0e7ff; color: #4f46e5; }
+.editButton:hover { background-color: #c7d2fe; }
+.printButton { background-color: #e5e7eb; color: #4b5563; }
+.printButton:hover { background-color: #d1d5db; }
+
+.status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Seus estilos de status permanecem os mesmos */
+.AguardandoAprovação { background-color: #fef3c7; color: #92400e; }
+.EmAndamento { background-color: #dbeafe; color: #1d4ed8; }
+.ProntoparaRetirada { background-color: #d1fae5; color: #065f46; }
+.Aprovado { background-color: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+.noResults { text-align: center; padding: 2rem; color: #6b7280; }
+
+/* Media query para ajustar o cabeçalho em telas pequenas */
+@media (max-width: 640px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch; /* Faz os itens ocuparem 100% da largura */
+    }
+
+    .header h1 {
+        font-size: 1.75rem;
+        text-align: center;
+    }
+
+    .addButton {
+        justify-content: center; /* Centraliza o texto e o ícone do botão */
+        width: 100%;
+    }
+}

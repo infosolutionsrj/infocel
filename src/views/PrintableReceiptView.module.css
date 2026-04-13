@@ -1,0 +1,41 @@
+/* src/views/PrintableReceiptView.module.css */
+
+/* Por padrão, o container do recibo é invisível na tela */
+.receiptContainer {
+  display: none;
+}
+
+.receipt {
+  font-family: 'Courier New', Courier, monospace;
+  color: #1f2937;
+  font-size: 12px;
+}
+.receiptHeader, .receiptFooter { text-align: center; margin-bottom: 1rem; }
+.receipt h3 { font-size: 14px; margin: 0; }
+.receipt p { margin: 2px 0; }
+.divider { border-top: 1px dashed #374151; margin: 0.5rem 0; }
+.itemsTable { width: 100%; margin: 1rem 0; }
+.itemsTable td { padding: 2px 0; }
+.itemQty { vertical-align: top; }
+.itemTotal { text-align: right; }
+.summary { margin-top: 1rem; }
+.summaryLine { display: flex; justify-content: space-between; }
+.summaryTotal { font-size: 16px; font-weight: bold; }
+
+/* Regras para a impressão */
+@media print {
+  /* Esconde tudo, exceto a nossa área de impressão */
+  body * {
+    visibility: hidden;
+  }
+  .receiptContainer, .receiptContainer * {
+    visibility: visible;
+  }
+  .receiptContainer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm; /* Garante a largura correta na impressão */
+    display: block !important;
+  }
+}

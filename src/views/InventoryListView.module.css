@@ -1,0 +1,205 @@
+/* src/views/InventoryListView.module.css - VERSÃO ATUALIZADA COM BUSCA */
+
+.container {
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap; /* Permite quebrar a linha */
+    gap: 1rem; /* Espaçamento entre os itens */
+}
+
+.title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.addButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    background-color: #3b82f6;
+    color: white;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.addButton:hover {
+    background-color: #2563eb;
+}
+
+/* ====================================================== */
+/* 🔍 ESTILOS DA BARRA DE BUSCA (NOVO)                   */
+/* ====================================================== */
+
+.searchContainer {
+    margin-bottom: 1.5rem; /* Espaço entre a busca e a tabela */
+    display: flex;
+    justify-content: flex-start; /* Alinha à esquerda */
+}
+
+.inputWrapper {
+    position: relative; /* Necessário para posicionar o ícone dentro */
+    width: 100%;
+    max-width: 400px; /* Largura máxima da barra de busca */
+}
+
+.searchIcon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%); /* Centraliza o ícone verticalmente */
+    color: #9ca3af; /* Cinza suave */
+    pointer-events: none; /* O clique passa através do ícone */
+}
+
+.searchInput {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem; /* Padding esquerdo maior para o ícone não ficar em cima do texto */
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    color: #374151;
+    outline: none;
+    transition: all 0.2s;
+    background-color: #fff;
+}
+
+.searchInput:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); /* Brilho azul suave ao focar */
+}
+
+/* ====================================================== */
+/* 📋 ESTILOS DA TABELA                                  */
+/* ====================================================== */
+
+/* Container para a tabela, que permite a rolagem */
+.tableContainer {
+    width: 100%;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    overflow-x: auto; /* A mágica da rolagem horizontal */
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 700px; /* Força a rolagem em telas menores que 700px */
+}
+
+.table th, .table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap; /* Impede que o texto quebre a linha */
+}
+
+.table th {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: #4b5563;
+    background-color: #f9fafb;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table td {
+    color: #374151;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.actionButton {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.editButton {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.editButton:hover {
+    background-color: #2563eb;
+    transform: scale(1.1);
+}
+
+.deleteButton {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+.deleteButton:hover {
+    background-color: #fecaca;
+    color: #dc2626;
+    transform: scale(1.1);
+}
+
+.lowStockWarning {
+  background-color: #fef2f2; 
+  color: #991b1b;
+  font-weight: 500;
+}
+
+.lowStockWarning:hover {
+  background-color: #fee2e2;
+}
+
+
+/* ====================================================== */
+/* 📱 MEDIA QUERIES PARA RESPONSIVIDADE                  */
+/* ====================================================== */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch; /* Faz o título e botão ocuparem 100% da largura */
+    }
+
+    .title {
+        text-align: center;
+        font-size: 1.75rem;
+    }
+
+    .addButton {
+        justify-content: center; /* Centraliza o conteúdo do botão */
+    }
+
+    /* Ajuste da barra de busca no mobile */
+    .inputWrapper {
+        max-width: 100%; /* No celular, a busca ocupa a largura total */
+    }
+
+    .tableContainer {
+        padding: 0; 
+    }
+
+    .table td, .table th {
+        padding: 1rem; /* Menos padding nas células em telas menores */
+    }
+}

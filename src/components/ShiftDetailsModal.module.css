@@ -1,0 +1,148 @@
+/* src/components/ShiftDetailsModal.module.css (VERSÃO LIMPA) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1rem;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.subHeader {
+    margin: 1rem 0;
+    color: #4b5563;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #718096;
+}
+
+.content {
+  margin-top: 1rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.summarySection {
+    margin-bottom: 1.5rem;
+}
+
+.summarySection h4 {
+    margin: 0 0 0.75rem 0;
+    font-size: 1rem;
+    color: #1f2937;
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 0.5rem;
+}
+
+.summaryLine {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.25rem 0;
+    color: #4b5563;
+}
+
+.summaryLine.total {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #1f2937;
+    margin-top: 0.5rem;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 0.5rem;
+}
+
+.finalAmount {
+    margin-top: 1.5rem;
+}
+
+.footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.printButton, .confirmButton {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.printButton {
+    background-color: #e5e7eb;
+    color: #1f2937;
+}
+
+.confirmButton {
+    background-color: #3b82f6;
+    color: white;
+}
+/* Adicione este código em ShiftDetailsModal.module.css */
+
+/*
+  Este container define a altura máxima da lista de produtos e ativa a rolagem vertical
+  quando o conteúdo ultrapassa essa altura.
+*/
+.scrollableList {
+  max-height: 150px; /* Altura máxima para a lista. Você pode ajustar este valor! */
+  overflow-y: auto;  /* Mostra a barra de rolagem vertical apenas se necessário */
+  padding-right: 5px; /* Um pequeno espaço para a barra de rolagem não colar no texto */
+}
+
+/*
+  Este bloco estiliza a barra de rolagem para ser mais sutil e moderna (funciona em Chrome, Edge, Safari).
+  Para o Firefox, usamos as propriedades 'scrollbar-width' e 'scrollbar-color'.
+*/
+.scrollableList {
+  scrollbar-width: thin; /* Para Firefox */
+  scrollbar-color: #a9a9a9 transparent; /* Cor do polegar e do trilho para Firefox */
+}
+
+.scrollableList::-webkit-scrollbar {
+  width: 5px; /* Largura da barra de rolagem */
+}
+
+.scrollableList::-webkit-scrollbar-track {
+  background: transparent; /* Fundo do trilho transparente */
+}
+
+.scrollableList::-webkit-scrollbar-thumb {
+  background-color: #a9a9a9; /* Cor do "polegar" da barra de rolagem */
+  border-radius: 20px;      /* Bordas arredondadas */
+  border: 3px solid transparent; /* Cria um efeito de preenchimento */
+}

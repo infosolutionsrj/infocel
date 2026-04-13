@@ -1,0 +1,163 @@
+/* src/views/SalesReportView.module.css - VERSÃO RESPONSIVA */
+
+.reportPage {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap; /* Adicionado para segurança em telas intermediárias */
+    gap: 1rem;
+}
+
+.header h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.printButton {
+    padding: 0.75rem 1.5rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.printButton:hover {
+    background-color: #2563eb;
+}
+
+.printButton:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-end;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.filterGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex-grow: 1; /* Permite que os grupos cresçam */
+}
+
+.filterGroup label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.filterGroup input,
+.selectFilter,
+.datePickerInput {
+    padding: 0.6rem; /* Padding padronizado */
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 100%; /* Ocupa a largura do seu contêiner */
+    box-sizing: border-box; 
+    min-width: 180px; /* Largura mínima para cada filtro */
+}
+
+.tableContainer {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    
+    /* ALTERAÇÃO PRINCIPAL: Permite a rolagem horizontal */
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px; /* Força a rolagem em telas menores */
+}
+
+.table th, .table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap; /* Impede que o texto quebre a linha */
+}
+
+.table thead th {
+    background-color: #f9fafb;
+    color: #6b7080;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.table tfoot tr {
+    background-color: #f9fafb;
+    font-weight: 600;
+}
+
+.textRight {
+    text-align: right !important;
+}
+
+.totalsRow td {
+    font-size: 1.1rem;
+    color: #1f2937;
+}
+
+.countRow td {
+    border-bottom: none;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6b7080;
+}
+
+
+/* ====================================================== */
+/* ✅ MEDIA QUERIES PARA RESPONSIVIDADE                  */
+/* ====================================================== */
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header h1 {
+        text-align: center;
+        font-size: 1.75rem;
+    }
+
+    .printButton {
+        justify-content: center;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filterGroup {
+        min-width: 100%; /* Cada filtro ocupa a largura total */
+    }
+
+    .table th, .table td {
+        padding: 0.75rem;
+    }
+}

@@ -1,0 +1,77 @@
+/* src/components/BlockedStoreModal.module.css */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(10, 20, 30, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 1rem;
+}
+
+.modal {
+    background-color: #fff;
+    color: #333;
+    padding: 2.5rem;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.icon {
+    color: #f59e0b; /* Amarelo/Laranja de alerta */
+    margin-bottom: 0.5rem;
+}
+
+.title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.message {
+    margin: 0;
+    line-height: 1.6;
+    color: #475569;
+    max-width: 400px;
+}
+
+.actionButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #16a34a; /* Verde */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.actionButton:hover {
+    background-color: #15803d;
+}
+
+.supportMessage {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #ef4444; /* Vermelho para erro/suporte */
+}

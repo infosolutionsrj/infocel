@@ -1,0 +1,146 @@
+/* src/views/NewSaleView.module.css - VERSÃO RESPONSIVA */
+
+/* ============================================== */
+/* ESTILOS BASE (MOBILE-FIRST) */
+/* ============================================== */
+.grid {
+  display: flex;
+  flex-direction: column; /* Layout de coluna única por padrão */
+  gap: 1.5rem;
+}
+
+.mainColumn, .sidebarColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: white;
+  padding: 1rem; /* Menos padding no celular */
+  border-radius: 0.75rem; /* Bordas um pouco menores */
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  border: 1px solid #e5e7eb;
+}
+
+/* Garante que o carrinho tenha uma altura mínima para rolar */
+.cartCard {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+.cartItemsContainer {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+
+/* Estilo do Rodapé Fixo para Celular (Sticky Footer) */
+.summaryCard {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    border-top: 1px solid #e5e7eb;
+    border-radius: 0.75rem 0.75rem 0 0; /* Bordas arredondadas apenas no topo */
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08); /* Sombra para cima */
+    margin: 0 -1.5rem -1.5rem -1.5rem; /* Ajuste para colar nas bordas do .main-content */
+    padding-bottom: 1rem; /* Espaço extra na parte inferior para iPhones com barra de gestos */
+}
+
+
+/* Outros estilos que já existiam, com pequenos ajustes */
+.searchTypeSelector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.searchTypeButton {
+  flex-grow: 1; /* Faz os botões ocuparem o espaço por igual */
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #f3f4f6;
+}
+.searchTypeButtonActive {
+  background-color: #3b82f6;
+  color: white;
+}
+.inputGrid {
+  display: grid;
+  grid-template-columns: 1fr; /* Coluna única no celular */
+  gap: 1rem;
+}
+.cartEmpty {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #9ca3af;
+  padding: 1rem;
+}
+.cashierBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cashierBox button { background: none; border: none; cursor: pointer; padding: 0.25rem; }
+.summaryLine { display: flex; justify-content: space-between; margin-bottom: 0.75rem; }
+.summaryLine span:first-child { color: #4b5563; }
+.summaryLine span:last-child { font-weight: 600; }
+.totalLine { font-size: 1.25rem; font-weight: bold; border-top: 1px solid #e5e7eb; padding-top: 0.75rem; margin-top: 0.75rem; }
+.finalizeButton { width: 100%; padding: 1rem; margin-top: 1rem; background-color: #22c55e; color: white; font-size: 1.125rem; font-weight: bold; border: none; border-radius: 0.5rem; cursor: pointer; }
+.finalizeButton:disabled { background-color: #9ca3af; cursor: not-allowed; }
+.searchContainer { position: relative; }
+.searchResultContainer { position: absolute; width: 100%; background-color: white; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 0.5rem 0.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); z-index: 100; max-height: 200px; overflow-y: auto; }
+.searchResultItem { padding: 0.75rem 1rem; cursor: pointer; border-bottom: 1px solid #f3f4f6; }
+.searchResultItem:last-child { border-bottom: none; }
+.searchResultItem:hover { background-color: #f9fafb; }
+.cartItem { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #f3f4f6; }
+.quantityControl { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
+.quantityControl button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #d1d5db; background-color: #f9fafb; cursor: pointer; }
+.removeButton { background: none; border: none; cursor: pointer; }
+
+/* ================================================================ */
+/* ▼▼▼ AQUI VOLTAMOS AO LAYOUT DE DESKTOP COM MEDIA QUERY ▼▼▼ */
+/* ================================================================ */
+@media (min-width: 1024px) {
+    .grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr; /* Layout de 2 colunas no desktop */
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .sidebarColumn {
+        position: sticky; /* Coluna da direita volta a ser fixa na rolagem */
+        top: 2rem;
+    }
+
+    .summaryCard {
+        /* Reseta os estilos do rodapé fixo */
+        position: static;
+        bottom: auto;
+        border-radius: 1rem;
+        box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        margin: 0; /* Remove a margem negativa */
+        padding-bottom: 1.5rem; /* Restaura o padding original */
+    }
+
+    .card {
+        padding: 1.5rem; /* Restaura o padding maior dos cards */
+    }
+
+    .inputGrid {
+        grid-template-columns: 1fr 1fr; /* Grid de 2 colunas para inputs */
+    }
+
+    .totalLine {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,94 @@
+/* src/views/ResellerStoreListView.module.css */
+
+.container {
+    padding: 1rem;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    font-size: 2rem;
+    color: #333;
+}
+
+.newStoreButton {
+    background-color: #007bff;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.newStoreButton:hover {
+    background-color: #0056b3;
+}
+
+.tableContainer {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tableContainer table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableContainer th,
+.tableContainer td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.tableContainer th {
+    font-weight: bold;
+    color: #555;
+}
+
+.tableContainer td {
+    color: #333;
+}
+
+.tableContainer tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status {
+    padding: 0.25rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.ativo {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.bloqueado {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.actionButton {
+    background-color: #6c757d;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.actionButton:hover {
+    background-color: #5a6268;
+}

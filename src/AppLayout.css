@@ -1,0 +1,89 @@
+/* src/AppLayout.css - VERSÃO RESPONSIVA FINAL */
+
+/* ============================================== */
+/* LAYOUT GERAL E MOBILE-FIRST */
+/* ============================================== */
+
+.app-container {
+  position: relative;
+  min-height: 100vh;
+}
+
+.sidebar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 18rem; /* 288px */
+  z-index: 1000;
+  background-color: #1e293b; /* Cor de fundo da sua sidebar */
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-container.isOpen {
+  transform: translateX(0);
+}
+
+.main-content {
+  width: 100%;
+  min-height: 100vh;
+  padding: 1.5rem;
+  padding-top: 5rem; /* Adiciona espaço no topo para o botão do menu */
+  box-sizing: border-box;
+  background-color: #f9fafb;
+}
+
+/* ▼▼▼ BOTÃO DO MENU CORRIGIDO PARA SER FIXO ▼▼▼ */
+.menu-button {
+  display: block;
+  position: fixed; /* Fica fixo no ecrã */
+  top: 1rem;
+  left: 1rem;
+  z-index: 998; /* Fica abaixo do overlay e da sidebar */
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ▼▼▼ ESTILO DO OVERLAY CORRIGIDO ▼▼▼ */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Mostra o overlay quando a sidebar estiver aberta */
+.sidebar-container.isOpen + .overlay {
+  display: block;
+}
+
+/* ============================================== */
+/* ESTILOS PARA TELAS MAIORES (DESKTOP) */
+/* ============================================== */
+
+@media (min-width: 768px) {
+    .sidebar-container {
+        transform: translateX(0);
+    }
+
+    .main-content {
+      margin-left: 18rem;
+      padding: 2rem;
+      width: calc(100% - 18rem);
+    }
+
+    .menu-button, .overlay {
+        display: none;
+    }
+}

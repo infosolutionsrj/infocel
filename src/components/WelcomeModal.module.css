@@ -1,0 +1,94 @@
+/* src/components/WelcomeModal.module.css */
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo escuro semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Garante que o modal fique na frente de tudo */
+}
+
+.modalContent {
+    background-color: white;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px; /* Largura máxima do modal */
+    text-align: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modalContent h2 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: #1f2937;
+}
+
+.modalContent p {
+    font-size: 1.1rem;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.primaryButton {
+    background-color: #3b82f6; /* Azul padrão */
+    color: white;
+}
+
+.primaryButton:hover {
+    background-color: #2563eb;
+}
+
+.supportButton {
+    background-color: #25D366; /* Verde do WhatsApp */
+    color: white;
+}
+
+.supportButton:hover {
+    background-color: #128C7E;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

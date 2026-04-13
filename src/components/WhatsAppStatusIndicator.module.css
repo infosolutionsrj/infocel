@@ -1,0 +1,56 @@
+/* src/components/WhatsAppStatusIndicator.module.css */
+.statusIndicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    width: fit-content;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* Cores dos Status */
+.connected {
+    background-color: #e0f8e9;
+    color: #1a7f37;
+}
+.connected .dot {
+    background-color: #34c759;
+}
+
+.disconnected {
+    background-color: #ffebee;
+    color: #c62828;
+}
+.disconnected .dot {
+    background-color: #ff3b30;
+}
+
+.connecting {
+    background-color: #fff4e0;
+    color: #e68a00;
+}
+.connecting .dot {
+    background-color: #ff9500;
+    animation: pulse 1.5s infinite;
+}
+
+.neutral {
+    background-color: #f0f2f5;
+    color: #5c6c7a;
+}
+.neutral .dot {
+    background-color: #8e8e93;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}

@@ -1,0 +1,27 @@
+/* src/components/QuickActionButton.module.css */
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem; /* 12px */
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+/* Regra para o ícone SVG dentro do botão */
+.button svg {
+    width: 1.5rem; /* 24px */
+    height: 1.5rem;
+}

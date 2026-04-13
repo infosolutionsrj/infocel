@@ -1,0 +1,136 @@
+/* src/views/CatalogOrderListView.module.css */
+
+.container {
+    padding: 1.5rem;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-size: 1.8rem;
+    color: #333;
+}
+
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cardHeader {
+    padding: 1rem;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cardBody {
+    padding: 1rem;
+    flex-grow: 1;
+}
+
+.cardBody p {
+    margin: 0 0 0.5rem 0;
+}
+
+.itemsList ul {
+    list-style: none;
+    padding-left: 1rem;
+    margin-top: 0.25rem;
+}
+
+.cardFooter {
+    padding: 1rem;
+    border-top: 1px solid #eee;
+    background-color: #f7f7f7;
+    text-align: right;
+    color: #666;
+}
+
+.status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #fff;
+    text-transform: capitalize;
+}
+
+.status.pending {
+    background-color: #f59e0b; /* Amarelo */
+}
+
+.status.confirmed {
+    background-color: #10b981; /* Verde */
+}
+
+.status.cancelled {
+    background-color: #ef4444; /* Vermelho */
+}
+/* Adicione estas novas classes ao final do seu arquivo CatalogOrderListView.module.css */
+
+.status.confirmed {
+    background-color: #10b981; /* Verde */
+}
+
+.status.cancelled {
+    background-color: #ef4444; /* Vermelho */
+}
+
+.status.completed {
+    background-color: #6b7280; /* Cinza */
+}
+
+.cardActions {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 1rem 1rem;
+    border-top: 1px solid #eee;
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+.actionButton {
+    flex-grow: 1;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 5px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.actionButton:hover {
+    opacity: 0.85;
+}
+
+.cancelButton {
+    background-color: #ef4444; /* Vermelho */
+}
+
+.confirmButton {
+    background-color: #10b981; /* Verde */
+}
+/* Adicione estas novas classes ao final do arquivo */
+
+.launchButton {
+    background-color: #3b82f6; /* Azul */
+    width: 100%; /* Ocupa toda a largura da área de ações */
+}

@@ -1,0 +1,52 @@
+/* src/components/StatCard.module.css */
+
+.card {
+    background-color: white;
+    padding: 1rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* Adiciona um espaço seguro entre o texto e o ícone */
+}
+
+/*
+  Esta é a parte principal da correção.
+  Dizemos ao bloco de informações para crescer e ocupar todo o espaço
+  disponível, enquanto o ícone mantém seu tamanho fixo.
+*/
+.info {
+    flex-grow: 1; /* Permite que o texto ocupe o espaço restante */
+    min-width: 0; /* Truque de CSS para evitar que textos longos quebrem o layout flex */
+}
+
+.info h3 {
+    margin: 0;
+    color: #6b7280;
+    font-weight: 500;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Adicionado para cortar nomes longos com "..." */
+}
+
+.info p {
+    margin: 0.25rem 0 0;
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.iconWrapper {
+    flex-shrink: 0; /* Impede que o ícone seja "espremido" ou empurrado para fora */
+    border-radius: 9999px;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iconWrapper svg {
+    width: 1rem;
+    height: 1rem;
+}

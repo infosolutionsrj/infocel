@@ -1,0 +1,164 @@
+/* src/views/PermissionsView.module.css - VERSÃO RESPONSIVA */
+
+.container {
+  font-family: 'Inter', sans-serif;
+}
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a202c;
+}
+.subtitle {
+  font-size: 1rem;
+  color: #718096;
+  margin-top: 0.25rem;
+  margin-bottom: 2rem;
+}
+.mainLayout {
+  display: grid;
+  grid-template-columns: 280px 1fr; /* Duas colunas no desktop */
+  gap: 2rem;
+  align-items: flex-start;
+}
+.rolesListContainer, .permissionsContainer {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 1.5rem;
+}
+.listHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+.listHeader h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.addButton {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.addButton:hover {
+  background-color: #2563eb;
+}
+.rolesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.roleItem {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 500; /* Um pouco mais de peso na fonte */
+}
+.roleItem:hover {
+  background-color: #f7fafc;
+}
+.roleItem.selected {
+  background-color: #ebf8ff;
+  color: #3182ce;
+  font-weight: 600;
+}
+.permissionsContainer h2 {
+  font-size: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+.permissionsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.permissionItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+.permissionItem input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+}
+.permissionItem label {
+  cursor: pointer;
+  color: #4a5568; /* Cor de texto para melhor contraste */
+}
+.actions {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+  text-align: right;
+}
+.saveButton {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.saveButton:hover {
+  background-color: #059669;
+}
+.noRoleSelected {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px; /* Altura mínima para ocupar espaço */
+  text-align: center;
+  color: #a0aec0;
+  background-color: #f7fafc; /* Fundo suave */
+  border-radius: 8px;
+}
+
+/* ====================================================== */
+/* ✅ MEDIA QUERIES PARA RESPONSIVIDADE                  */
+/* ====================================================== */
+
+@media (max-width: 768px) {
+    .mainLayout {
+        /* A mágica acontece aqui: o grid passa a ter uma única coluna */
+        grid-template-columns: 1fr;
+    }
+
+    .title {
+        font-size: 1.75rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .rolesListContainer, .permissionsContainer {
+        padding: 1rem; /* Menos espaçamento no celular */
+    }
+
+    .listHeader h2, .permissionsContainer h2 {
+        font-size: 1.125rem;
+    }
+
+    .actions {
+        text-align: center; /* Centraliza o botão de salvar */
+    }
+
+    .saveButton {
+        width: 100%; /* Botão ocupa a largura toda */
+    }
+}

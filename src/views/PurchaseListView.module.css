@@ -1,0 +1,118 @@
+/* src/views/PurchaseListView.module.css - VERSÃO RESPONSIVA E ATUALIZADA */
+
+.container {
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.addButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    background-color: #3b82f6;
+    color: white;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.addButton:hover {
+    background-color: #2563eb;
+}
+
+.tableContainer {
+    width: 100%;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    overflow-x: auto; /* Permite a rolagem horizontal */
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 800px; /* Força a rolagem em telas menores */
+}
+
+.table th, .table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.table th {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: #4b5563;
+    background-color: #f9fafb;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.actionButton {
+    width: 32px; height: 32px; border-radius: 50%; border: none;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+}
+.actionButton:disabled { background-color: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+
+.editButton { background-color: #dbeafe; color: #3b82f6; }
+.editButton:hover:not(:disabled) { background-color: #bfdbfe; transform: scale(1.1); }
+
+.deleteButton { background-color: #fee2e2; color: #ef4444; }
+.deleteButton:hover { background-color: #fecaca; transform: scale(1.1); }
+
+.noResults {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280;
+}
+
+/* ====================================================== */
+/* ✅ MEDIA QUERIES PARA RESPONSIVIDADE                  */
+/* ====================================================== */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 1.75rem;
+    }
+
+    .addButton {
+        justify-content: center;
+    }
+
+    .table th, .table td {
+        padding: 1rem;
+    }
+}

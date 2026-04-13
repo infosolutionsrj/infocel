@@ -1,0 +1,73 @@
+/* src/components/NotificationModal.module.css */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal {
+    background-color: #fffbeb; /* ✅ Cor de fundo em tom leve de amarelo */
+    color: #374151;
+    padding: 1.5rem;
+    border-radius: 15px;      /* ✅ Borda arredondada de 15px */
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #fde68a; /* Linha divisória amarela mais escura */
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.closeButton {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #9ca3af;
+    padding: 0;
+    line-height: 1;
+}
+
+.body {
+    width: 100%;
+    max-height: 60vh;
+    overflow-y: auto;
+    text-align: left;
+}
+
+/* ✅ Regra para diminuir o espaçamento entre linhas e margens dos parágrafos */
+.body :global(p) {
+    line-height: 1.5;
+    margin-block-start: 0.5em;
+    margin-block-end: 0.5em;
+}
+
+/* Outros elementos que podem vir do editor de texto */
+.body :global(h1),
+.body :global(h2),
+.body :global(h3) {
+    margin-block-start: 1em;
+    margin-block-end: 0.25em;
+}
